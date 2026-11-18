@@ -6,16 +6,13 @@ import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous
-public class CloseAutonomousLeave extends LinearOpMode {
-    BaseAutonomous Autonomous = new BaseAutonomous();
-    Constants Constants = new Constants();
-
+public class CloseAutonomousLeave extends DragonMaidAutonomous {
     @Override
     public void runOpMode() {
-        Autonomous.Init(hardwareMap);
+        Init(hardwareMap);
 
         waitForStart();
 
-        Autonomous.DriveToCoordinate(new Coordinate2d(new Vector2d(0, Constants.INCHES_PER_SQUARE), 0));
+        DriveToCoordinate(new Coordinate2d(new Vector2d(0, INCHES_PER_SQUARE), 0));
     }
 }

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 //@Disabled
 @TeleOp
-public class Tests extends OpMode {
+public class Tests extends DragonMaidOpMode {
     // TODO: maybe add the telemetry from tests to main
     Shooter Shooter = new Shooter();
     Drive Drive = new Drive();
@@ -30,8 +30,7 @@ public class Tests extends OpMode {
 
     @Override
     public void init() {
-        Shooter.Init(hardwareMap);
-        Drive.Init(hardwareMap);
+        InitializeRobotComponents();
     }
 
     @Override

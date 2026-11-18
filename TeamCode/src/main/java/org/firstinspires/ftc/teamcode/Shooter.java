@@ -9,23 +9,27 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class Shooter extends RobotComponent {
     // Make variables
-    final private Constants Constants = new Constants();
 
     public DcMotorEx ShooterMotor, ShooterMotor2;
     private CRServo ServoLeft, ServoRight;
 
+    final public Constants Constants = new Constants();
+
     private double PreviousMotorRevs = 0;
     public double ShooterSpeed = 0;
     public double MaxShooterPower = Constants.MAX_SHOOTER_POWER;
+    final public String SERVO_RIGHT_NAME = "SR";
+    final public String SERVO_LEFT_NAME = "SL";
+    final public String SECOND_SHOOTER_WHEEL_NAME = "Shooter2";
 
     public void Init(HardwareMap HwMap) {
         // Set variables
         PIDFCoefficients PIDFCoefficients = new PIDFCoefficients(15, 1.0102, 12, 0);
 
         ShooterMotor = HwMap.get(DcMotorEx.class, Constants.SHOOTER_WHEEL_NAME);
-        ServoLeft = HwMap.get(CRServo.class, Constants.SERVO_LEFT_NAME);
-        ServoRight = HwMap.get(CRServo.class, Constants.SERVO_RIGHT_NAME);
-        ShooterMotor2 = HwMap.get(DcMotorEx.class, Constants.SECOND_SHOOTER_WHEEL_NAME);
+        ServoLeft = HwMap.get(CRServo.class, SERVO_LEFT_NAME);
+        ServoRight = HwMap.get(CRServo.class, SERVO_RIGHT_NAME);
+        ShooterMotor2 = HwMap.get(DcMotorEx.class, SECOND_SHOOTER_WHEEL_NAME);
 
         ShooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 

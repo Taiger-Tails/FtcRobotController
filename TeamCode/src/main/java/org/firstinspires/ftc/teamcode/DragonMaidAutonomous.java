@@ -6,16 +6,22 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
-public class BaseAutonomous extends RobotComponent {
+public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
     final public Drive Drive = new Drive();
     final private Shooter Shooter = new Shooter();
-    final private Constants Constants = new Constants();
 
     public double MAX_SHOOTER_POWER = 0.467;
     public double MAX_FORWARD_POWER = 1;
     public double MAX_STRAFE_POWER = 1;
     public double MAX_SERVO_POWER = 0.9;
     public double MAX_ROTATION_POWER = 1;
+
+    final public double INCHES_PER_TICK = 0.0238606537818182;
+    final public int INCHES_PER_SQUARE = 24;
+    final public int GOAL_DIGIT_PRECISION = 1;
+    final public float GOAL_ARRIVE_SMOOTHNESS = 20;
+    final public float GOAL_ARRIVE_ROTATION_SMOOTHNESS = 10;
+    final public float GOAL_ARRIVE_ROTATION_ERROR_MARGIN = 1;
 
     private double InitialPositionFrontRight;
     private double InitialPositionFrontLeft;
@@ -27,7 +33,6 @@ public class BaseAutonomous extends RobotComponent {
     public void Init(HardwareMap HwMap) {
         Shooter.Init(HwMap);
         Drive.Init(HwMap);
-        Drive.ResetIMU();
 
         InitialPositionFrontRight = Drive.FrontRight.getCurrentPosition();
         InitialPositionFrontLeft = Drive.FrontLeft.getCurrentPosition();
@@ -54,15 +59,15 @@ public class BaseAutonomous extends RobotComponent {
             double Yaw = Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
 
             boolean StopRotating =
-                    (float)(Math.floor(Coordinate.Rotation) - Constants.GOAL_ARRIVE_ROTATION_ERROR_MARGIN) == (float)(Math.floor(Yaw) - Constants.GOAL_ARRIVE_ROTATION_ERROR_MARGIN) ||
-                    (float)(Math.floor(Coordinate.Rotation) + Constants.GOAL_ARRIVE_ROTATION_ERROR_MARGIN) == (float)(Math.floor(Yaw) + Constants.GOAL_ARRIVE_ROTATION_ERROR_MARGIN);
+                    (float)(Math.floor(Coordinate.Rotation) - GOAL_ARRIVE_ROTATION_ERROR_MARGIN) == (float)(Math.floor(Yaw) - GOAL_ARRIVE_ROTATION_ERROR_MARGIN) ||
+                    (float)(Math.floor(Coordinate.Rotation) + GOAL_ARRIVE_ROTATION_ERROR_MARGIN) == (float)(Math.floor(Yaw) + GOAL_ARRIVE_ROTATION_ERROR_MARGIN);
 
             Vector2d Traveled = new Vector2d(
-                    -((-FrontLeftTicks + FrontRightTicks + BackLeftTicks - BackRightTicks) / 4) * Constants.INCHES_PER_TICK,
-                    ((BackLeftTicks + BackRightTicks + FrontLeftTicks + FrontRightTicks) / 4) * Constants.INCHES_PER_TICK
+                    -((-FrontLeftTicks + FrontRightTicks + BackLeftTicks - BackRightTicks) / 4) * INCHES_PER_TICK,
+                    ((BackLeftTicks + BackRightTicks + FrontLeftTicks + FrontRightTicks) / 4) * INCHES_PER_TICK
             );
 
-            int Multiplier = (int)Math.pow(10, Constants.GOAL_DIGIT_PRECISION);
+            int Multiplier = (int)Math.pow(10, GOAL_DIGIT_PRECISION);
 
             if ((int)Math.round(CurrentPosition.x * Multiplier) == (int)Math.round(Point.x * Multiplier)
                     && (int)Math.round(CurrentPosition.z * Multiplier) == (int)Math.round(Point.z * Multiplier)
@@ -70,9 +75,9 @@ public class BaseAutonomous extends RobotComponent {
             { Drive.DriveFieldRelative(0, 0, 0); break; }
 
             Drive.DriveFieldRelative(
-                    MAX_FORWARD_POWER * Math.max(Math.min(Direction.x / Constants.GOAL_ARRIVE_SMOOTHNESS, 1), -1),
-                    MAX_STRAFE_POWER * Math.max(Math.min(Direction.z / Constants.GOAL_ARRIVE_SMOOTHNESS, 1), -1),
-                     StopRotating ? 0 : MAX_ROTATION_POWER * Math.max(Math.min((Coordinate.Rotation - Yaw) / Constants.GOAL_ARRIVE_ROTATION_SMOOTHNESS, 1), -1)
+                    MAX_FORWARD_POWER * Math.max(Math.min(Direction.x / GOAL_ARRIVE_SMOOTHNESS, 1), -1),
+                    MAX_STRAFE_POWER * Math.max(Math.min(Direction.z / GOAL_ARRIVE_SMOOTHNESS, 1), -1),
+                     StopRotating ? 0 : MAX_ROTATION_POWER * Math.max(Math.min((Coordinate.Rotation - Yaw) / GOAL_ARRIVE_ROTATION_SMOOTHNESS, 1), -1)
             );
 
             CurrentPosition.x = InitialPosition.x + Traveled.x;

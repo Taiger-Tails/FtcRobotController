@@ -3,24 +3,17 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import java.lang.reflect.*;
+import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 
 @TeleOp
-public class Main extends LinearDragonMaidOpMode {
+public class Main extends DragonMaidAutonomous {
     // Make variables
-    Drive Drive = new Drive();
     Shooter Shooter = new Shooter();
     AprilTagWebcam AprilTagWebcam = new AprilTagWebcam();
 
-    Constants Constants = new Constants();
-
     boolean DriveSlowness, ServoWait = false;
 
-    double PreviousX, PreviousY = 0;
-
-    private double Ease(double PointA, double PointB) {
-        return PointA + ((PointB - PointA) / Constants.EASE_POWER);
-    }
+    Coordinate2d Coordinate = new Coordinate2d();
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -29,11 +22,9 @@ public class Main extends LinearDragonMaidOpMode {
         waitForStart();
 
         while (true) {
-            if (ServoWait) {
-                if (this.getRuntime() % 1000 == 0) {
-                    Shooter.SetServoPower(0);
-                    ServoWait = false;
-                }
+            if (ServoWait && this.getRuntime() % 1000 == 0) {
+                Shooter.SetServoPower(0);
+                ServoWait = false;
             }
 
             final double ServoSpinDirection = gamepad1.left_trigger - gamepad1.right_trigger;
@@ -46,30 +37,26 @@ public class Main extends LinearDragonMaidOpMode {
 
             final double Aqua = DriveSlowness ? 0.15 : 1; // Aqua is useful!
 
-            final double Forward = Ease(PreviousY, gamepad1.left_stick_y * Aqua);
-            final double Strafe = Ease(PreviousX, gamepad1.left_stick_x * Aqua);
-            final double Rotate = gamepad1.right_stick_x * Aqua;
+            Coordinate.Position.x += gamepad1.left_stick_x * Aqua;
+            Coordinate.Position.z += gamepad1.left_stick_y * Aqua;
+            Coordinate.Rotation += gamepad1.right_stick_x * Aqua;
 
-            PreviousX = Strafe;
-            PreviousY = Forward;
-
-            Drive.DriveFieldRelative(Strafe, Forward, Rotate);
+            DriveToCoordinate(Coordinate);
 
             Shooter.SetShooterPower(gamepad1.a ? 1 : gamepad1.b ? -1 : 0);
             Shooter.SetServoPower(ServoSpinDirection > 0 ? 0.8 : ServoSpinDirection < 0 ? -0.8 : 0);
 
-            if (gamepad1.dpadDownWasReleased()) {
+            if (gamepad1.dpadDownWasReleased())
                 Shooter.MaxShooterPower = Math.max(Shooter.MaxShooterPower - 0.1, 0);
-            } else if (gamepad1.dpadUpWasReleased()) {
+            else if (gamepad1.dpadUpWasReleased())
                 Shooter.MaxShooterPower = Math.min(Shooter.MaxShooterPower + 0.1, 1);
-            }
 
             if (gamepad1.xWasPressed()) {
                 ServoWait = true;
                 Shooter.SetServoPower(0.8);
             }
 
-            if (gamepad1.shareWasPressed()) { Drive.ResetIMU(); }
+            if (gamepad1.shareWasPressed()) Drive.ResetIMU();
         }
     }
 

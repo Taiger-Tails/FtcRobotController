@@ -1,45 +1,40 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
 import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous
-public class FarAutonomousBlue extends LinearOpMode {
-    BaseAutonomous Autonomous = new BaseAutonomous();
-    Constants Constants = new Constants();
-
+public class FarAutonomousBlue extends DragonMaidAutonomous {
     @Override
     public void runOpMode() {
-        Autonomous.Init(hardwareMap);
-        Autonomous.MAX_SHOOTER_POWER = 0.9;
+        Init(hardwareMap);
+        MAX_SHOOTER_POWER = 0.9;
 
         waitForStart();
 
-        Autonomous.SetShooterPower(1);
-        Autonomous.Rotate(1);
+        SetShooterPower(1);
+        Rotate(1);
 
         sleep(175);
 
-        Autonomous.Rotate(0);
+        Rotate(0);
 
         sleep(2500);
 
         for (double i = 1; i <= 3; i++) {
-            Autonomous.SetServoPower(1);
+            SetServoPower(1);
 
             sleep(500);
 
-            Autonomous.SetServoPower(0);
+            SetServoPower(0);
 
             sleep(1500);
         }
 
-        Autonomous.SetShooterPower(0);
+        SetShooterPower(0);
 
         sleep(100);
 
-        Autonomous.DriveToCoordinate(new Coordinate2d(new Vector2d(0, Constants.INCHES_PER_SQUARE), 0));
+        DriveToCoordinate(new Coordinate2d(new Vector2d(0, INCHES_PER_SQUARE), 0));
     }
 }

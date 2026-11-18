@@ -7,23 +7,19 @@ import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous
-public class TestAutonomous extends LinearOpMode {
-    BaseAutonomous Autonomous = new BaseAutonomous();
-    Constants Constants = new Constants();
-
+public class TestAutonomous extends DragonMaidAutonomous {
     @Override
     public void runOpMode() {
-        Autonomous.Init(hardwareMap);
-
+        Init(hardwareMap);
         waitForStart();
 
         while (true) {
-            Autonomous.DriveToCoordinate(
-                    new Coordinate2d(new Vector2d(0, 1 * Constants.INCHES_PER_SQUARE), Autonomous.Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS))
+            DriveToCoordinate(
+                    new Coordinate2d(new Vector2d(0, INCHES_PER_SQUARE), Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS))
             );
 
-            Autonomous.DriveToCoordinate(
-                    new Coordinate2d(new Vector2d(0, 0), Autonomous.Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS))
+            DriveToCoordinate(
+                    new Coordinate2d(new Vector2d(0, 0), Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS))
             );
         }
     }
