@@ -72,7 +72,5 @@ public class Drive extends RobotComponent {
         BackRight.setPower(BackRightPower * MaxSpeed);
     }
 
-    public void ResetIMU() {
-        Imu.resetYaw();
-    }
+    public void ResetIMU() { Imu.resetYaw(); }
 }

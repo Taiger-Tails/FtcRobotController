@@ -8,9 +8,6 @@ import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 @TeleOp
 public class Main extends DragonMaidAutonomous {
     // Make variables
-    Shooter Shooter = new Shooter();
-    AprilTagWebcam AprilTagWebcam = new AprilTagWebcam();
-
     boolean DriveSlowness, ServoWait = false;
 
     Coordinate2d Coordinate = new Coordinate2d();

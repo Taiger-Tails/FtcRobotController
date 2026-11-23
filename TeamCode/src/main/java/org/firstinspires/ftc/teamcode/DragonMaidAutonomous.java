@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
 public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
     final public Drive Drive = new Drive();
-    final private Shooter Shooter = new Shooter();
+    final public Shooter Shooter = new Shooter();
 
     public double MAX_SHOOTER_POWER = 0.467;
     public double MAX_FORWARD_POWER = 1;
