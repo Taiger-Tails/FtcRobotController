@@ -12,8 +12,9 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class Drive extends RobotComponent {
+
     public DcMotor FrontLeft, FrontRight, BackLeft, BackRight;
-    public IMU Imu; // Gyros used to get the robots rotation
+    public IMU Imu; // Gyros used to get the robot's rotation
     private final Constants Constants = new Constants();
 
     public void Init(HardwareMap HwMap) {

@@ -18,9 +18,10 @@ public class Main extends DragonMaidAutonomous {
 
         waitForStart();
 
-        while (true) {
+        while (this.opModeIsActive()) {
+            sleep(1);
             if (ServoWait && this.getRuntime() % 1000 == 0) {
-                Shooter.SetServoPower(0);
+                //Shooter.SetServoPower(0);
                 ServoWait = false;
             }
 
@@ -29,8 +30,9 @@ public class Main extends DragonMaidAutonomous {
             DriveSlowness = gamepad1.left_stick_button || gamepad1.right_stick_button || gamepad1.right_bumper || gamepad1.left_bumper;
 
             telemetry.addData("Drive Slowness", DriveSlowness);
-            telemetry.addData("Current Max Shooter Power", Shooter.MaxShooterPower);
+            //telemetry.addData("Current Max Shooter Power", Shooter.MaxShooterPower);
             telemetry.addData("Yaw", Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
+            telemetry.update();
 
             final double Aqua = DriveSlowness ? 0.15 : 1; // Aqua is useful!
 
@@ -40,18 +42,18 @@ public class Main extends DragonMaidAutonomous {
 
             DriveToCoordinate(Coordinate);
 
-            Shooter.SetShooterPower(gamepad1.a ? 1 : gamepad1.b ? -1 : 0);
-            Shooter.SetServoPower(ServoSpinDirection > 0 ? 0.8 : ServoSpinDirection < 0 ? -0.8 : 0);
-
-            if (gamepad1.dpadDownWasReleased())
-                Shooter.MaxShooterPower = Math.max(Shooter.MaxShooterPower - 0.1, 0);
-            else if (gamepad1.dpadUpWasReleased())
-                Shooter.MaxShooterPower = Math.min(Shooter.MaxShooterPower + 0.1, 1);
-
-            if (gamepad1.xWasPressed()) {
-                ServoWait = true;
-                Shooter.SetServoPower(0.8);
-            }
+//            Shooter.SetShooterPower(gamepad1.a ? 1 : gamepad1.b ? -1 : 0);
+//            Shooter.SetServoPower(ServoSpinDirection > 0 ? 0.8 : ServoSpinDirection < 0 ? -0.8 : 0);
+//
+//            if (gamepad1.dpadDownWasReleased())
+//                Shooter.MaxShooterPower = Math.max(Shooter.MaxShooterPower - 0.1, 0);
+//            else if (gamepad1.dpadUpWasReleased())
+//                Shooter.MaxShooterPower = Math.min(Shooter.MaxShooterPower + 0.1, 1);
+//
+//            if (gamepad1.xWasPressed()) {
+//                ServoWait = true;
+//                Shooter.SetServoPower(0.8);
+//            }
 
             if (gamepad1.shareWasPressed()) Drive.ResetIMU();
         }

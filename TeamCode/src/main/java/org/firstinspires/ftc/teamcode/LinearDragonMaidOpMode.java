@@ -1,25 +1,31 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.os.Build;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
 public abstract class LinearDragonMaidOpMode extends LinearOpMode {
     public void InitializeRobotComponents() {
         Class<?> c = this.getClass();
 
         for (Field field : c.getFields()) {
-            telemetry.addLine("test2");
-            if (field.getType() == RobotComponent.class) {
-                telemetry.addLine("test1");
+            Class<?> superclass = field.getType().getSuperclass();
+
+            telemetry.addLine(field.getType().getName());
+
+            if (superclass != null && superclass.getSimpleName().equals("RobotComponent")) {
                 try {
-                    RobotComponent robotComponent = ((RobotComponent)field.get(c));
+                    RobotComponent component = ((RobotComponent) field.get(this));
 
-                    assert robotComponent != null;
+                    component.Init(hardwareMap);
 
-                    robotComponent.Init(hardwareMap);
-                } catch (IllegalAccessException e) {
-                    telemetry.addData("failed to run init ;-; ", e.getMessage());
+                } catch (
+                        IllegalAccessException e) {
+                    throw new RuntimeException(e);
                 }
             }
         }

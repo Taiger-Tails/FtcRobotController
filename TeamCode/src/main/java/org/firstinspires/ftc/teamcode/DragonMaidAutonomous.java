@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
 
 public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
     final public Drive Drive = new Drive();
-    final public Shooter Shooter = new Shooter();
+    //final public Shooter Shooter = new Shooter();
 
     public double MAX_SHOOTER_POWER = 0.467;
     public double MAX_FORWARD_POWER = 1;
@@ -31,7 +31,8 @@ public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
     public Vector2d CurrentPosition = new Vector2d(0, 0);
 
     public void Init(HardwareMap HwMap) {
-        Shooter.Init(HwMap);
+        //Shooter.Init(HwMap);
+
         Drive.Init(HwMap);
 
         InitialPositionFrontRight = Drive.FrontRight.getCurrentPosition();
@@ -133,9 +134,12 @@ public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
     @Deprecated
     public void Rotate(double Power) { Drive.DriveFieldRelative(0, 0, Power); }
 
-    public void SetShooterPower(double Power) { Shooter.SetShooterPower(Power * MAX_SHOOTER_POWER); }
+    public void SetShooterPower(double Power) {
+        //Shooter.SetShooterPower(Power * MAX_SHOOTER_POWER);
+    }
 
     public void SetServoPower(double Power) {
-        Shooter.SetServoPower(Power * MAX_SERVO_POWER);
+
+        //Shooter.SetServoPower(Power * MAX_SERVO_POWER);
     }
 }

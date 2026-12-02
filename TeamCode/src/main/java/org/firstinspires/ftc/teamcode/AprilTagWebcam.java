@@ -95,4 +95,6 @@ public class AprilTagWebcam extends RobotComponent {
             visionPortal.close();
         }
     }
+
+    public AprilTagWebcam() { Update(); }
 }
