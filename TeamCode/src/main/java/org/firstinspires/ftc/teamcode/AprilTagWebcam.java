@@ -44,7 +44,7 @@ public class AprilTagWebcam extends RobotComponent {
                 .setDrawTagOutline(true)
                 .setDrawAxes(true)
                 .setDrawCubeProjection(true)
-                .setOutputUnits(DistanceUnit.CM, AngleUnit.DEGREES)
+                .setOutputUnits(DistanceUnit.INCH, AngleUnit.DEGREES)
                 .setLensIntrinsics(FX, FY, CX, CY)
                 .setCameraPose(cameraPosition, CAMERA_ORIENTATION)
                 .build();
@@ -82,9 +82,8 @@ public class AprilTagWebcam extends RobotComponent {
 
     public AprilTagDetection GetTagByID(int ID) {
         for (AprilTagDetection detection : detectedTags) {
-            if (detection.id == ID) {
+            if (detection.id == ID)
                 return detection;
-            }
         }
 
         return null;

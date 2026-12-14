@@ -83,6 +83,8 @@ public abstract class DragonMaidAutonomous extends LinearDragonMaidOpMode {
 
             CurrentPosition.x = InitialPosition.x + Traveled.x;
             CurrentPosition.z = InitialPosition.z + Traveled.z;
+
+            telemetry.addLine(String.valueOf(InitialPositionBackLeft));
         }
     }
 //
