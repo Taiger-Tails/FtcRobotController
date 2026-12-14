@@ -13,7 +13,7 @@ public class AprilTagTest extends LinearDragonMaidOpMode {
 
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
         webcam.Init(hardwareMap);
 
         waitForStart();
@@ -31,5 +31,7 @@ public class AprilTagTest extends LinearDragonMaidOpMode {
             }
 
         }
+
+        webcam.Stop();
     }
 }

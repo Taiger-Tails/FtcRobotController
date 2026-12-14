@@ -1,12 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 
-import android.os.Build;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 
 public abstract class LinearDragonMaidOpMode extends LinearOpMode {
     public void InitializeRobotComponents() {
@@ -21,10 +18,10 @@ public abstract class LinearDragonMaidOpMode extends LinearOpMode {
                 try {
                     RobotComponent component = ((RobotComponent) field.get(this));
 
+                    assert component != null;
                     component.Init(hardwareMap);
 
-                } catch (
-                        IllegalAccessException e) {
+                } catch (IllegalAccessException e) {
                     throw new RuntimeException(e);
                 }
             }

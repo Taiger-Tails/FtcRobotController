@@ -59,7 +59,7 @@ public class AprilTagWebcam extends RobotComponent {
 
     @SuppressLint("DefaultLocale")
     public void DisplayTelemetryData(AprilTagDetection Detected, Telemetry telemetry) {
-        if (Detected == null) { return; }
+        if (Detected == null) return;
 
         if (Detected.metadata != null) {
             telemetry.addLine(String.format("\n==== (ID %d) %s", Detected.id, Detected.metadata.name));
@@ -90,9 +90,8 @@ public class AprilTagWebcam extends RobotComponent {
     }
 
     public void Stop() {
-        if (visionPortal != null) {
+        if (visionPortal != null)
             visionPortal.close();
-        }
     }
 
     public AprilTagWebcam() { Update(); }

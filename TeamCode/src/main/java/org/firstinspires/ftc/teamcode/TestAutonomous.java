@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Datatypes.Coordinate2d;
 import org.firstinspires.ftc.teamcode.Datatypes.Vector2d;
@@ -13,7 +11,7 @@ public class TestAutonomous extends DragonMaidAutonomous {
         Init(hardwareMap);
         waitForStart();
 
-        while (true) {
+        while (opModeIsActive()) {
             DriveToCoordinate(
                     new Coordinate2d(new Vector2d(0, INCHES_PER_SQUARE), Drive.Imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS))
             );

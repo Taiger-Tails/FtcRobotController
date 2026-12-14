@@ -13,7 +13,7 @@ public class Main extends DragonMaidAutonomous {
     Coordinate2d Coordinate = new Coordinate2d();
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
         InitializeRobotComponents();
 
         waitForStart();

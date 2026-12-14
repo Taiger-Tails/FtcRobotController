@@ -6,14 +6,10 @@ import java.lang.reflect.*;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-//@Disabled
 @TeleOp
 public class Tests extends DragonMaidOpMode {
-    // TODO: maybe add the telemetry from tests to main
     Shooter Shooter = new Shooter();
     Drive Drive = new Drive();
-
-    double Position = 0;
 
     private void DumpFields(Object object, Telemetry telemetry) throws IllegalAccessException {
         Class<?> c = object.getClass();
@@ -63,5 +59,7 @@ public class Tests extends DragonMaidOpMode {
         } catch (IllegalAccessException e) {
             telemetry.addData("failed to dump gamepad1 ;-; ", e.getMessage());
         }
+
+        telemetry.update();
     }
 }
