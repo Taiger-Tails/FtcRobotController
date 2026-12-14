@@ -7,9 +7,10 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 @TeleOp
-public class FlywheelTuner extends OpMode {
+public class FlywheelTuner extends DragonMaidOpMode {
     private final Constants Constants = new Constants();
     public DcMotorEx FlywheelMotor;
+    final public String SHOOTER_WHEEL_NAME = "Shooter";
 
     public double HighVelocity = 1500;
     public double LowVelocity = 900;
@@ -29,7 +30,7 @@ public class FlywheelTuner extends OpMode {
 
     @Override
     public void init() {
-        FlywheelMotor = hardwareMap.get(DcMotorEx.class, Constants.SHOOTER_WHEEL_NAME);
+        FlywheelMotor = hardwareMap.get(DcMotorEx.class, SHOOTER_WHEEL_NAME);
         FlywheelMotor.setMode(Constants.WHEEL_RUN_MODE);
 
         PIDFCoefficients PIDFCoefficients = new PIDFCoefficients(P, I, D, F);
